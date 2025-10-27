@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bongani Rainmaker Portal – Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="login-bg">
+    <div class="login-container glass">
+    <h1>
+      <svg xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 64 64"
+          width="40"
+          height="40"
+          style="vertical-align: middle; margin-right: 8px;">
+        <path fill="#66c2ff" d="M48,26a14,14,0,0,0-27.66-4.67A10,10,0,0,0,22,46H48a10,10,0,0,0,0-20Z"/>
+        <path fill="rgba(255,255,255,0.3)" d="M48,26a14,14,0,0,0-27.66-4.67A10,10,0,0,0,22,46H48a10,10,0,0,0,0-20Z"/>
+      </svg>
+      Bongani Rainmaker Portal
+    </h1>
+
+        <p class="subtitle">Secure Online Access</p>
+
+        <form id="loginForm">
+          <label>Email</label>
+          <input type="email" id="email" required placeholder="user@example.com" />
+
+          <label>Password</label>
+          <input type="password" id="password" required placeholder="•••••••" />
+
+          <label>Role</label>
+          <select id="role" required>
+            <option value="">Select Role</option>
+            <option value="Admin">Admin / Executive</option>
+            <option value="ProjectManager">Project Manager</option>
+            <option value="Client">Client</option>
+            <option value="Supplier">Supplier</option>
+          </select>
+
+          <button type="submit" class="btn-login">Login</button>
+        </form>
+
+      <p class="demo-tip">
+        Credentials for testing:<br><br>
+        <strong>Admin:</strong> admin@rainmaker.co.za / 1234<br>
+        <strong>Project Manager:</strong> manager@rainmaker.co.za / 1234<br>
+        <strong>Client:</strong> client@rainmaker.co.za / 1234<br>
+        <strong>Supplier:</strong> supplier@rainmaker.co.za / 1234
+      </p>
+
+      </div>
+
+    <script>
+      // Demo user database (temporary for testing)
+      const demoUsers = [
+        { email: "admin@rainmaker.co.za", password: "1234", role: "Admin" },
+        { email: "manager@rainmaker.co.za", password: "1234", role: "ProjectManager" },
+        { email: "client@rainmaker.co.za", password: "1234", role: "Client" },
+        { email: "supplier@rainmaker.co.za", password: "1234", role: "Supplier" }
+      ];
+
+      document.getElementById("loginForm").addEventListener("submit", e => {
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const role = document.getElementById("role").value;
+
+        if (!email || !password || !role) {
+          alert("⚠️ Please fill in all fields.");
+          return;
+        }
+
+        // Match against demo users
+        const user = demoUsers.find(u => u.email === email && u.password === password && u.role === role);
+
+        if (!user) {
+          alert("❌ Invalid login. Please use one of the demo credentials shown below.");
+          return;
+        }
+
+        // Save user session
+        localStorage.setItem("loggedInUser", email);
+        localStorage.setItem("userRole", role);
+
+        // Redirect to main portal
+        window.location.href = "bogani-index.html";
+      });
+    </script>
+
+  </body>
+</html>

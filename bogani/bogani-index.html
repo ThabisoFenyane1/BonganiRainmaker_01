@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BoganiRainmaker CRM</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+      if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar glass">
+        <div class="brand">
+          <div class="logo">BR</div>
+          <div class="brand-text">
+            <div class="title">BoganiRainmaker</div>
+            <div class="subtitle">Tender CRM</div>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <button class="menu-item active" data-page="dashboard">📊 Dashboard</button>
+          <button class="menu-item" data-page="stakeholders">👥 Stakeholders</button>
+          <button class="menu-item" data-page="engagements">📝 Engagements</button>
+          <button class="menu-item" data-page="notifications">🔔 Notifications</button>
+          <button class="menu-item" data-page="reports">📈 Reports</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button id="logoutBtn" class="link">⇦ Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <header class="topbar glass">
+          <div class="top-left">
+            <div>
+              <h1 id="pageTitle">Dashboard</h1>
+              <p class="page-sub">Welcome back, <strong id="userName"></strong></p>
+            </div>
+          </div>
+          <div class="top-right">
+            <label class="search">
+              <input id="globalSearch" type="search" placeholder="Search...">
+            </label>
+            <div class="user">
+              <span id="userDisplay">Demo User</span>
+              <div class="avatar glass">DU</div>
+            </div>
+          </div>
+        </header>
+
+        <section id="pages" class="pages">
+          <section id="dashboard" class="page"></section>
+          <section id="stakeholders" class="page" hidden></section>
+          <section id="engagements" class="page" hidden></section>
+          <section id="notifications" class="page" hidden></section>
+          <section id="reports" class="page" hidden></section>
+        </section>
+
+        <footer class="footer">
+          © <span id="year"></span> BoganiRainmaker
+        </footer>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
